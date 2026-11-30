@@ -1,5 +1,5 @@
 import requests, json, datetime
-import mykeys
+import MyKeys
 
 class SmartHeating:
     def __init__(self):
@@ -8,12 +8,12 @@ class SmartHeating:
         self.isHeatingEnabled = True
         self.isBoilerOn = False
         self.lastID = 0
-        self.uploadData = {'api_key': mykeys.WRITE_KEY}
+        self.uploadData = {'api_key': MyKeys.WRITE_KEY}
         self.timeOfLastPost = datetime.datetime(1970,1,1)   # Forces first post
     def updateFromIoT(self):
         response = requests.get('https://api.thingspeak.com/channels/' +
-                         mykeys.CHANNEL_ID + '/feeds.json?api_key=' +
-                         mykeys.READ_KEY + '&minutes=2').json()
+                         MyKeys.CHANNEL_ID + '/feeds.json?api_key=' +
+                         MyKeys.READ_KEY + '&minutes=2').json()
         print(f"{len(response['feeds'])} received.")
         for feed in response['feeds']:
             if feed['entry_id'] > self.lastID:	         # Not seen this entry yet
